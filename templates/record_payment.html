@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Record Payment - Gym Management</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    .form-container {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .form-container h1 {
+      color: #667eea;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5568d3;
+    }
+
+    .btn-secondary {
+      background: #ccc;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #bbb;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #667eea;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <a href="/payments" class="back-link">← Back to Payments</a>
+    <h1>💳 Record Payment</h1>
+
+    <form method="POST">
+      <div class="form-group">
+        <label for="member_id">Select Member *</label>
+        <select name="member_id" id="member_id" required onchange="updatePaymentAmount()">
+          <option value="">-- Choose a member --</option>
+          {% for member in members %}
+          <option value="{{ member[0] }}" data-payment="{{ member[2] }}">
+            {{ member[1] }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="amount">Amount (₹) *</label>
+          <input type="number" name="amount" id="amount" placeholder="Enter payment amount" step="0.01" min="0" required>
+        </div>
+
+        <div class="form-group">
+          <label for="payment_date">Payment Date *</label>
+          <input type="date" name="payment_date" id="payment_date" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="payment_method">Payment Method</label>
+        <select name="payment_method" id="payment_method">
+          <option value="Cash">Cash</option>
+          <option value="Card">Card</option>
+          <option value="UPI">UPI</option>
+          <option value="Cheque">Cheque</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Notes (Optional)</label>
+        <input type="text" name="notes" id="notes" placeholder="Add any notes about this payment">
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn btn-primary">Record Payment</button>
+        <a href="/payments" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Set today's date as default
+    document.getElementById('payment_date').valueAsDate = new Date();
+
+    function updatePaymentAmount() {
+      const select = document.getElementById('member_id');
+      const selectedOption = select.options[select.selectedIndex];
+      const paymentAmount = selectedOption.getAttribute('data-payment');
+      
+      if (paymentAmount) {
+        document.getElementById('amount').value = paymentAmount;
+      } else {
+        document.getElementById('amount').value = '';
+      }
+    }
+  </script>
+</body>
+</html>

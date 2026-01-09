@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Members</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      min-width: 80px;
+    }
+
+    .status-ok {
+      background: #c6f6d5;
+      color: #22543d;
+    }
+
+    .status-due-soon {
+      background: #fed7d7;
+      color: #742a2a;
+    }
+
+    .status-overdue {
+      background: #fed7d7;
+      color: #742a2a;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>💪 Members List</h2>
+
+    <h3 style="margin-top:20px;">Premium Members</h3>
+    <div class="table-wrapper">
+      <table>
+        <tr>
+          <th>ID</th><th>Name</th><th>Age</th><th>DOB</th><th>Phone</th><th>Membership</th><th>Payment</th><th>Date Joined</th><th>Payment Due</th><th>Status</th><th>Actions</th>
+        </tr>
+        {% for m in premium_members %}
+        <tr>
+          <td><strong>{{m[0]}}</strong></td>
+          <td>{{m[1]}}</td>
+          <td>{{m[2]}}</td>
+          <td>{{m[3]}}</td>
+          <td>{{m[4]}}</td>
+          <td><span style="background: #e6f0ff; padding: 4px 10px; border-radius: 5px; font-weight: 500;">{{m[5]}}</span></td>
+          <td><strong>₹{{m[6]}}</strong></td>
+          <td>{{m[7]}}</td>
+          <td>{{m[8]}}</td>
+          <td>
+            {% if m[9] == 'Overdue' %}
+              <span class="status-badge status-overdue">⚠️ OVERDUE</span>
+            {% elif m[9] == 'Due Soon' %}
+              <span class="status-badge status-due-soon">📌 Due Soon</span>
+            {% else %}
+              <span class="status-badge status-ok">✓ OK</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="btn-group">
+              <a href="/edit/{{m[0]}}" class="btn btn-edit">Edit</a>
+              <a href="/delete/{{m[0]}}" class="btn btn-delete" onclick="return confirm('Are you sure?');">Delete</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <h3 style="margin-top:30px;">Normal Members</h3>
+    <div class="table-wrapper">
+      <table>
+        <tr>
+          <th>ID</th><th>Name</th><th>Age</th><th>DOB</th><th>Phone</th><th>Membership</th><th>Payment</th><th>Date Joined</th><th>Payment Due</th><th>Status</th><th>Actions</th>
+        </tr>
+        {% for m in normal_members %}
+        <tr>
+          <td><strong>{{m[0]}}</strong></td>
+          <td>{{m[1]}}</td>
+          <td>{{m[2]}}</td>
+          <td>{{m[3]}}</td>
+          <td>{{m[4]}}</td>
+          <td><span style="background: #e6f0ff; padding: 4px 10px; border-radius: 5px; font-weight: 500;">{{m[5]}}</span></td>
+          <td><strong>₹{{m[6]}}</strong></td>
+          <td>{{m[7]}}</td>
+          <td>{{m[8]}}</td>
+          <td>
+            {% if m[9] == 'Overdue' %}
+              <span class="status-badge status-overdue">⚠️ OVERDUE</span>
+            {% elif m[9] == 'Due Soon' %}
+              <span class="status-badge status-due-soon">📌 Due Soon</span>
+            {% else %}
+              <span class="status-badge status-ok">✓ OK</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="btn-group">
+              <a href="/edit/{{m[0]}}" class="btn btn-edit">Edit</a>
+              <a href="/delete/{{m[0]}}" class="btn btn-delete" onclick="return confirm('Are you sure?');">Delete</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <div class="button-group" style="margin-top: 20px;">
+      <a href="/" class="btn btn-primary">🏠 Back to Home</a>
+    </div>
+  </div>
+</body>
+</html>

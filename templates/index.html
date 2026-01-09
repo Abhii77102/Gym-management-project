@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gym Management</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    .logout-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #e74c3c;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: #c0392b;
+      text-decoration: none;
+    }
+
+    .admin-info {
+      text-align: right;
+      margin-bottom: 20px;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .admin-info strong {
+      color: #667eea;
+    }
+  </style>
+</head>
+<body>
+  <a href="/logout" class="logout-btn">Logout</a>
+  <div class="container">
+    <div class="admin-info">
+      Logged in as: <strong>{{ session.admin_username }}</strong>
+    </div>
+    <h1>Gym Management System</h1>
+    <div class="button-group">
+      <a href="/add" class="btn btn-primary">Add Member</a>
+      <a href="/members" class="btn btn-primary">View Members</a>
+      <a href="/attendance" class="btn btn-primary">📋 Attendance</a>
+      <a href="/payments" class="btn btn-primary">💰 Payments</a>
+    </div>
+  </div>
+</body>
+</html>

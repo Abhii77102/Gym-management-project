@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Member</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Add Member</h2>
+    <form method="post">
+      <label>Name</label>
+      <input name="name" placeholder="Enter member's full name" required>
+      <label>Age</label>
+      <input name="age" type="number" placeholder="Enter age" required>
+      <label>Date of Birth</label>
+      <input name="dob" type="date" required>
+      <label>Phone</label>
+      <input name="phone" placeholder="Enter phone number" required>
+      <label>Membership Type</label>
+      <select name="membership" id="membership" required onchange="updatePayment()">
+        <option value="">Select Membership Type</option>
+        <option value="Normal">Normal</option>
+        <option value="Premium">Premium</option>
+      </select>
+      <label>Payment Amount</label>
+      <input name="payment" type="number" id="payment" placeholder="Payment will auto-fill based on membership" required>
+      <label>Date of Joining</label>
+      <input name="date" type="date" id="date" required>
+      <button type="submit">Add Member</button>
+    </form>
+    <div class="button-group" style="margin-top: 20px;">
+      <a href="/" class="btn btn-primary">Back to Home</a>
+    </div>
+  </div>
+
+  <script>
+    // Set today's date as default
+    document.getElementById('date').valueAsDate = new Date();
+
+    function updatePayment() {
+      const membership = document.getElementById('membership').value;
+      const paymentField = document.getElementById('payment');
+      
+      if (membership === 'Normal') {
+        paymentField.value = '1500';
+      } else if (membership === 'Premium') {
+        paymentField.value = '3000';
+      } else {
+        paymentField.value = '';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+ALTER TABLE members ADD COLUMN payment DECIMAL(10, 2);

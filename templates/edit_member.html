@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Member</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Edit Member</h2>
+    <form method="post">
+      <label>Name</label>
+      <input name="name" placeholder="Enter member's full name" value="{{member[1]}}" required>
+      <label>Age</label>
+      <input name="age" type="number" placeholder="Enter age" value="{{member[2]}}" required>
+      <label>Date of Birth</label>
+      <input name="dob" type="date" value="{{member[3]}}" required>
+      <label>Phone</label>
+      <input name="phone" placeholder="Enter phone number" value="{{member[4]}}" required>
+      <label>Membership Type</label>
+      <select name="membership" id="membership" required onchange="updatePayment()">
+        <option value="">Select Membership Type</option>
+        <option value="Normal" {% if member[5] == 'Normal' %}selected{% endif %}>Normal</option>
+        <option value="Premium" {% if member[5] == 'Premium' %}selected{% endif %}>Premium</option>
+      </select>
+      <label>Payment Amount</label>
+      <input name="payment" type="number" id="payment" placeholder="Payment will auto-fill based on membership" value="{{member[6]}}" required>
+      <label>Date of Joining</label>
+      <input name="date" type="date" value="{{member[7]}}" required>
+      <button type="submit">Update Member</button>
+    </form>
+    <div class="button-group" style="margin-top: 20px;">
+      <a href="/members" class="btn btn-primary">Back to Members</a>
+    </div>
+  </div>
+
+  <script>
+    function updatePayment() {
+      const membership = document.getElementById('membership').value;
+      const paymentField = document.getElementById('payment');
+      
+      if (membership === 'Normal') {
+        paymentField.value = '1500';
+      } else if (membership === 'Premium') {
+        paymentField.value = '3000';
+      } else {
+        paymentField.value = '';
+      }
+    }
+  </script>
+</body>
+</html>
